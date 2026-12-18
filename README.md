@@ -40,11 +40,17 @@ Tukaj v README (ikona svinčnika) izpolnite tabelo:
 
 | Napaka | Vzrok | Popravek | Kako sem preveril |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `querySelector('.seznam')` išče element z razredom seznam, seznam v HTML pa ima id `seznam`. Spremenljivka `seznam` je bila zato `null` in `seznam.replaceChildren()` je vrgel napako. | Selektor `.seznam` zamenjan z `#seznam` (commit »Popravi selektor seznama«). | V Console ni več rdeče napake, prikažeta se seznam in števec. |
+| 2 | `localStorage` hrani samo besedilo. `setItem(KLJUC, dogodki)` je seznam objektov shranil kot besedilo `[object Object]`, ki ga `JSON.parse` ob osvežitvi ne zna prebrati. | V funkciji `shrani()` `dogodki` zamenjan z `JSON.stringify(dogodki)` (commit »Shrani dogodke kot JSON«). | Prvi test je še vedno vrgel napako, ker je v Application > Local storage ostala stara vrednost `[object Object]`. Po izbrisu ključa `dogodki-vajaA` sta dodana dogodka ostala tudi po F5. |
+| 3 | Seznam se je urejal po nazivu (`a.naziv.localeCompare(b.naziv)`), komentar v kodi in naloga pa zahtevata urejanje po datumu. | V primerjavi `naziv` zamenjan z `datum` (commit »Uredi seznam po datumu«). Datumi so v obliki LLLL-MM-DD, zato jih `localeCompare` uredi pravilno. | Najprej dodan dogodek 20. 1. 2027, nato 18. 12. 2026; po F5 je prvi prikazan 18. 12. 2026. |
 
 Če ste uporabljali AI, dodajte kratek **dnevnik rabe AI**: datum, orodje, povzetek poziva, kaj ste prevzeli in kako ste preverili.
+
+### Dnevnik rabe AI
+
+| Datum | Orodje | Povzetek poziva | Kaj sem prevzel | Kako sem preveril |
+| --- | --- | --- | --- | --- |
+| 18. 12. 2026 | Claude (Anthropic) | Prosil sem za razlago, kako deluje GitHub (repozitorij, fork, commit, GitHub Pages) in kako rešiti vajo. Claude mi je razložil vzrok vsake napake in postopek po korakih ter sproti razlagal, kaj posamezna sprememba naredi. | Tri popravke v `script.js`, polje lokacija (`index.html`, `script.js`) in nove barve v `style.css`. Vsak popravek je v svojem commitu. | Diff vsakega commita; na objavljeni strani dodajanje dogodkov, F5, vrstni red po datumu in prikaz lokacije; Console brez napak. |
 
 ## 5. Oddaja
 
