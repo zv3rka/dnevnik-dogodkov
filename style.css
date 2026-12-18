@@ -1,7 +1,7 @@
 /* Dnevnik dogodkov – preprost, berljiv videz brez knjižnic */
 :root {
-  --poudarek: #a6192e;
-  --ozadje: #fafafa;
+  --poudarek: #2e7d32;
+  --ozadje: #f1f8e9;
   --rob: #d9d9d9;
   --besedilo: #1a1a1a;
 }
@@ -13,7 +13,7 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Ubuntu, sans-serif;
   line-height: 1.5;
   color: var(--besedilo);
-  background: #fff;
+  background: #f7faf5;
 }
 
 header, main, footer {
@@ -34,14 +34,14 @@ form {
   padding: 1rem;
   background: var(--ozadje);
   border: 1px solid var(--rob);
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 input, button {
   font: inherit;
   padding: 0.5rem;
   border: 1px solid #888;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 button {
